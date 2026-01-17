@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>G-SHOCK Store - Relojes Premium</title>
+</head>
+<body>
+  
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-bolt"></i> G-SHOCK
+    </div>
+    <nav>
+      <a href="#hero">INICIO</a>
+      <a href="#catalogo">CATÁLOGO</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar relojes..." />
+        <i class="fas fa-search"></i>
+      </div>
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-label">Nueva Colección 2026</span>
+        <h1>G-SHOCK</h1>
+        <h2>RESISTENCIA EXTREMA</h2>
+        <p>Relojes diseñados para los más exigentes. Resistencia al agua, golpes y el tiempo. Tu compañero perfecto para cada aventura.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToCatalog()">
+            <i class="fas fa-shopping-bag"></i> VER CATÁLOGO
+          </button>
+          <button class="btn btn-secondary" onclick="showPromo()">
+            <i class="fas fa-gift"></i> OFERTAS ESPECIALES
+          </button>
+        </div>
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Garantía 2 años</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <span>Envío gratis +$1M</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-credit-card"></i>
+            <span>Pago seguro</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="circle-bg"></div>
+        <img src="https://pngimg.com/uploads/watches/watches_PNG101444.png" alt="G-SHOCK Hero" class="floating">
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div class="promo-content">
+      <i class="fas fa-fire"></i>
+      <span>¡OFERTA FLASH! 15% de descuento con el cupón: <strong>GSHOCK15</strong></span>
+      <i class="fas fa-fire"></i>
+    </div>
+  </div>
+
+  <!-- Catálogo -->
+  <section class="catalogo" id="catalogo">
+    <div class="section-header">
+      <h2>Nuestra Colección</h2>
+      <p>Relojes diseñados para resistir lo imposible</p>
+    </div>
+    
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="classic">Clásicos</button>
+      <button class="filter-btn" data-filter="sport">Deportivos</button>
+      <button class="filter-btn" data-filter="premium">Premium</button>
+    </div>
+
+    <div class="catalogo-grid" id="productsGrid">
+      <!-- Products will be loaded by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Shopping Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+      <button class="close-cart" onclick="toggleCart()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="cart-content" id="cartContent">
+      <div class="empty-cart">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <button class="btn btn-primary" onclick="toggleCart()">Explorar productos</button>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="coupon-section">
+        <input type="text" id="couponInput" placeholder="Código de cupón">
+        <button onclick="applyCoupon()"><i class="fas fa-tag"></i></button>
+      </div>
+      
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">$0</span>
+        </div>
+        <div class="summary-row discount" id="discountRow" style="display: none;">
+          <span>Descuento (<span id="discountPercent">0</span>%):</span>
+          <span id="discountAmount">-$0</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío:</span>
+          <span id="shipping">$0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span id="total">$0</span>
+        </div>
+      </div>
+
+      <div class="shipping-note" id="shippingNote">
+        <i class="fas fa-info-circle"></i>
+        <span>Te faltan <strong id="freeShippingAmount">$0</strong> para envío gratis</span>
+      </div>
+
+      <button class="btn btn-primary btn-checkout" onclick="openCheckout()">
+        <i class="fas fa-lock"></i> Proceder al Pago
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content checkout-modal">
+      <button class="close-modal" onclick="closeCheckout()">
+        <i class="fas fa-times"></i>
+      </button>
+      
+      <div class="checkout-container">
+        <div class="checkout-steps">
+          <div class="step active" data-step="1">
+            <div class="step-number">1</div>
+            <span>Información</span>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-number">2</div>
+            <span>Entrega</span>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-number">3</div>
+            <span>Pago</span>
+          </div>
+        </div>
+
+        <div class="checkout-content">
+          <!-- Step 1: Customer Info -->
+          <div class="checkout-step-content active" id="step1">
+            <h3><i class="fas fa-user"></i> Información de Contacto</h3>
+            <form id="customerForm">
+              <div class="form-group">
+                <label>Nombre Completo *</label>
+                <input type="text" id="customerName" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email *</label>
+                  <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                  <label>Teléfono *</label>
+                  <input type="tel" id="customerPhone" required>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                Continuar <i class="fas fa-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Shipping -->
+          <div class="checkout-step-content" id="step2">
+            <h3><i class="fas fa-truck"></i> Información de Envío</h3>
+            <form id="shippingForm">
+              <div class="form-group">
+                <label>Dirección *</label>
+                <input type="text" id="address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ciudad *</label>
+                  <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                  <label>Departamento *</label>
+                  <input type="text" id="state" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Código Postal</label>
+                <input type="text" id="zipCode">
+              </div>
+              <div class="form-group">
+                <label>Notas de Entrega (Opcional)</label>
+                <textarea id="deliveryNotes" rows="3"></textarea>
+              </div>
+              <div class="checkout-actions">
+                <button type="button" class="btn btn-secondary" onclick="prevStep(1)">
+                  <i class="fas fa-arrow-left"></i> Atrás
+                </button>
+                <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                  Continuar <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Payment -->
+          <div class="checkout-step-content" id="step3">
+            <h3><i class="fas fa-credit-card"></i> Método de Pago</h3>
+            
+            <div class="order-summary">
+              <h4>Resumen del Pedido</h4>
+              <div id="orderItems"></div>
+              <div class="order-total">
+                <span>Total a Pagar:</span>
+                <span id="orderTotal">$0</span>
+              </div>
+            </div>
+
+            <div class="payment-methods">
+              <div class="payment-method" onclick="selectPayment('nequi')">
+                <div class="payment-icon">💜</div>
+                <div class="payment-info">
+                  <strong>Nequi</strong>
+                  <span>Pago instantáneo</span>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="payment-method" onclick="selectPayment('daviplata')">
+                <div class="payment-icon">🔴</div>
+                <div class="payment-info">
+                  <strong>Daviplata</strong>
+                  <span>Pago instantáneo</span>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="payment-method" onclick="selectPayment('bancolombia')">
+                <div class="payment-icon">🔵</div>
+                <div class="payment-info">
+                  <strong>Bancolombia</strong>
+                  <span>Transferencia</span>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+              <div class="payment-method" onclick="selectPayment('cash')">
+                <div class="payment-icon">💵</div>
+                <div class="payment-info">
+                  <strong>Efectivo</strong>
+                  <span>Pago contra entrega</span>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                <i class="fas fa-arrow-left"></i> Atrás
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment QR Modal -->
+          <div class="payment-qr-modal" id="paymentQR" style="display: none;">
+            <button class="close-qr" onclick="closePaymentQR()">
+              <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <div class="qr-content">
+              <h4 id="paymentMethodName">Pagar con Nequi</h4>
+              <div class="qr-code">
+                <img id="qrImage" src="" alt="QR de pago">
+              </div>
+              <p class="qr-instructions">
+                Escanea este código QR con tu app de <span id="appName">Nequi</span>
+              </p>
+              <div class="payment-amount">
+                <strong>Total a pagar:</strong>
+                <span id="paymentAmount">$0</span>
+              </div>
+              <button class="btn btn-success" onclick="confirmPayment()">
+                <i class="fas fa-check"></i> Ya realicé el pago
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="checkout-sidebar">
+          <h4><i class="fas fa-shopping-bag"></i> Tu Pedido</h4>
+          <div id="checkoutItems"></div>
+          <div class="checkout-summary">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="checkoutSubtotal">$0</span>
+            </div>
+            <div class="summary-row" id="checkoutDiscountRow" style="display: none;">
+              <span>Descuento:</span>
+              <span id="checkoutDiscount">-$0</span>
+            </div>
+            <div class="summary-row">
+              <span>Envío:</span>
+              <span id="checkoutShipping">$0</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span id="checkoutTotal">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content success-modal">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h3>¡Pedido Confirmado!</h3>
+      <p>Tu orden ha sido procesada exitosamente</p>
+      <div class="order-number">
+        Número de pedido: <strong id="orderNumber">#0000</strong>
+      </div>
+      <p class="success-message">
+        Recibirás un email de confirmación en breve. Tu pedido llegará en 3-5 días hábiles.
+      </p>
+      <button class="btn btn-primary" onclick="closeSuccess()">
+        <i class="fas fa-home"></i> Volver al Inicio
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notificationText">Producto agregado al carrito</span>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contacto">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><i class="fas fa-bolt"></i> G-SHOCK</h4>
+        <p>Relojes de alta resistencia para aventureros extremos</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Atención al Cliente</h4>
+        <ul>
+          <li><i class="fas fa-phone"></i> +57 300 123 4567</li>
+          <li><i class="fas fa-envelope"></i> ventas@gshock.com.co</li>
+          <li><i class="fab fa-whatsapp"></i> WhatsApp: +57 300 123 4567</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#">Envíos y Devoluciones</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Garantía</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Métodos de Pago</h4>
+        <div class="payment-icons">
+          <span>💜 Nequi</span>
+          <span>🔴 Daviplata</span>
+          <span>🔵 Bancolombia</span>
+          <span>💵 Efectivo</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 G-SHOCK Colombia. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
